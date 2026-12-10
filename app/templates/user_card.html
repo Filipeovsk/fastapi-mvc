@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Card</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        .user-card { border: 1px solid #ddd; border-radius: 8px; padding: 1.5rem; margin: 1rem 0; background: #f9f9f9; }
+        .user-card h2 { margin-top: 0; color: #333; }
+        .user-card p { margin: 0.5rem 0; }
+        .btn { display: inline-block; padding: 0.5rem 1rem; background: #007bff; color: white; text-decoration: none; border-radius: 4px; margin-top: 1rem; }
+        .btn:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>Usuários Cadastrados</h1>
+    {% for user in users %}
+    <div class="user-card">
+        <h2>{{ user.name }}</h2>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>ID:</strong> {{ user.id }}</p>
+        <a href="{{ url_for('create_user', user_id=user.id) }}" class="btn">Ver detalhes</a>
+    </div>
+    {% endfor %}
+    <a href="{{ url_for('create_user_form') }}" style="margin-top: 1rem; display: inline-block; background: #28a745; color: white; padding: 0.5rem 1rem; text-decoration: none; border-radius: 4px;">
+        Criar novo usuário
+    </a>
+</body>
+</html>
